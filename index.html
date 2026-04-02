@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Terroir Tales — A Thousand Years Behind Every Bite</title>
+    <meta name="description" content="A sensorial journey through the history of humanity, told through the artifacts of our table. History, science, and culture meet at the Terroir Tales Podcast.">
+    <meta property="og:title" content="Terroir Tales Podcast — Every Bite has a Story">
+    <meta property="og:description" content="Discover the alchemy of ancient kitchens. History, science and culture at your table.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?q=80&w=1200">
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --amber: #e09132; 
+            --bg: #F5F0E8; 
+            --text: #1a1916; 
+            --text-2: #5a5850; 
+            --card-bg: #ffffff; 
+            --border: rgba(26,25,22,0.08); 
+            --font-display: 'Playfair Display', serif; 
+            --font-body: 'DM Sans', sans-serif;
+            --font-mono: 'DM Mono', monospace; 
+            --radius: 16px; 
+            --t: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.7; display: flex; flex-direction: column; min-height: 100vh; }
+
+        /* NAVIGATION */
+        nav { position: sticky; top: 0; z-index: 1000; background: rgba(245, 240, 232, 0.95); backdrop-filter: blur(12px); padding: 0 4%; height: 80px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+        .nav-logo { font-family: var(--font-display); font-size: 24px; font-weight: 900; text-decoration: none; color: var(--text); letter-spacing: -0.5px; }
+        .nav-logo span { color: var(--amber); }
+        .nav-right { display: flex; align-items: center; gap: 24px; }
+        .nav-links { display: flex; gap: 24px; list-style: none; }
+        .nav-links a { font-size: 13px; font-weight: 600; color: var(--text); text-decoration: none; transition: var(--t); text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--amber); }
+        
+        .lang-btn { background: transparent; border: 1px solid var(--border); padding: 6px 12px; border-radius: 20px; cursor: pointer; font-family: var(--font-mono); font-size: 11px; font-weight: 700; transition: var(--t); }
+        .lang-btn:hover { border-color: var(--amber); color: var(--amber); }
+
+        /* HERO */
+        .hero { position: relative; min-height: 50vh; display: flex; align-items: center; justify-content: flex-start; text-align: left; background: #1a1916; color: #f5f0e8; overflow: hidden; padding: 60px 8% 40px; margin-bottom: 60px; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1547891654-e66ed7ebb968?q=80&w=1200') center/cover; opacity: 0.15; }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; display: flex; flex-direction: column; }
+        
+        .hero-eyebrow { 
+            font-family: var(--font-mono); color: var(--amber); text-transform: uppercase; font-size: 11px; letter-spacing: 2px; font-weight: 500; display: flex; align-items: center; gap: 15px; margin-bottom: 20px;
+        }
+        .hero-eyebrow::before { content: ''; display: inline-block; width: 40px; height: 1px; background-color: var(--amber); }
+
+        .hero-title { font-family: var(--font-display); font-size: clamp(40px, 7vw, 84px); line-height: 1.1; margin-bottom: 24px; font-weight: 900; color: var(--amber); letter-spacing: -2px; }
+        .hero-title em { color: #fff; font-style: italic; }
+        .hero-tagline { font-size: 20px; color: rgba(245,240,232,0.8); font-family: var(--font-display); font-style: italic; }
+
+        main { max-width: 1200px; margin: 0 auto; padding: 0 5%; flex: 1; }
+
+        /* PODCAST BANNER */
+        .podcast-banner { display: flex; align-items: center; gap: 30px; background: #ffffff; border: 1px solid var(--border); border-radius: var(--radius); padding: 35px; margin-bottom: 40px; text-decoration: none; transition: var(--t); }
+        .podcast-banner:hover { border-color: var(--amber); transform: translateY(-4px); }
+        .podcast-icon { width: 60px; height: 60px; background: #1a1916; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 28px; color: #fff; flex-shrink: 0; }
+        .podcast-info { flex-grow: 1; }
+        .podcast-label { font-family: var(--font-mono); font-size: 10px; color: var(--amber); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; }
+        .podcast-title { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: #1a1916; margin-bottom: 6px; }
+        .podcast-subtext { font-size: 14px; color: var(--text-2); font-style: italic; }
+        .podcast-play { width: 44px; height: 44px; background: var(--amber); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; }
+
+        .tags-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+        .tag { padding: 6px 20px; border-radius: 30px; font-size: 11px; font-weight: 600; cursor: pointer; border: 1px solid var(--border); color: var(--text-2); background: transparent; font-family: var(--font-mono); text-transform: uppercase; transition: var(--t); }
+        .tag.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+        .section-header { display: flex; align-items: baseline; gap: 1rem; margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 15px; }
+        .section-title-h { font-family: var(--font-display); font-size: 32px; font-weight: 700; }
+
+        /* ARTIFACTS - Gray Scale Format */
+        .scroll-row { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 24px; scroll-snap-type: x mandatory; margin-bottom: 60px; }
+        .scroll-row::-webkit-scrollbar { height: 6px; }
+        .scroll-row::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 10px; }
+
+        .card { flex: 0 0 260px; scroll-snap-align: start; background: var(--card-bg); border-radius: 16px; overflow: hidden; transition: var(--t); text-decoration: none; border: 1px solid var(--border); cursor: pointer; display: flex; flex-direction: column; }
+        .card:hover { transform: translateY(-5px); border-color: var(--amber); }
+        .card-img-wrap { height: 160px; position: relative; overflow: hidden; }
+        .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); transition: all 0.7s ease-in-out; }
+        .card:hover img { filter: grayscale(0); transform: scale(1.05); }
+        .card-body { padding: 20px; flex-grow: 1; }
+        .card-title { font-family: var(--font-display); font-size: 24px; color: var(--amber); font-weight: 700; margin-bottom: 5px; }
+        .card-desc { font-size: 13px; color: var(--text-2); line-height: 1.5; margin-bottom: 10px; }
+
+        /* INSTAGRAM */
+        .ig-scroll-row { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 24px; scroll-snap-type: x mandatory; margin-bottom: 60px; }
+        .ig-scroll-row::-webkit-scrollbar { height: 6px; }
+        .ig-scroll-row::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 10px; }
+        .ig-item { flex: 0 0 200px; scroll-snap-align: start; aspect-ratio: 1; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+        .ig-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* ─── TODAY'S TABLE (SİYAH YAPILDI) ─── */
+        .daily-quote-wrapper { 
+            background: #1a1916; /* Siyah oldu */
+            border: 1px solid rgba(255,255,255,0.05); 
+            border-radius: var(--radius); 
+            padding: 40px 30px; 
+            margin-bottom: 60px; 
+            text-align: center; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .daily-quote-wrapper::after { content: "\201C"; position: absolute; top: 10px; left: 50%; transform: translateX(-50%); font-family: var(--font-display); font-size: 120px; color: rgba(224, 145, 50, 0.1); line-height: 1; }
+        .dq-text { 
+            font-family: var(--font-display); 
+            font-size: clamp(20px, 3.5vw, 26px); 
+            font-style: italic; 
+            color: #ffffff; /* Yazı beyaz oldu */
+            line-height: 1.4; 
+            max-width: 700px; 
+            margin: 0 auto 20px auto; 
+            position: relative; 
+            z-index: 1; 
+        }
+        .dq-author { 
+            font-family: var(--font-mono); 
+            font-size: 11px; 
+            color: var(--amber); 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            font-weight: 700; 
+            position: relative; 
+            z-index: 1; 
+        }
+
+        /* ABOUT SECTION - WHITE & WIDE */
+        .about-refined { 
+            background: #ffffff; 
+            color: var(--text); 
+            border: 1px solid var(--border);
+            border-radius: var(--radius); 
+            padding: 60px; 
+            margin-bottom: 60px; 
+            display: flex; 
+            gap: 40px; 
+            align-items: center; 
+        }
+        .about-avatar-refined { 
+            width: 80px; height: 80px; border-radius: 50%; border: 1px solid var(--amber); display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--amber); background: rgba(224, 145, 50, 0.05); flex-shrink: 0;
+        }
+        .about-title-refined { font-family: var(--font-display); font-size: 32px; margin-bottom: 10px; color: var(--text); }
+        .about-title-refined span { color: var(--amber); }
+
+        /* FOOTER - Small & Black */
+        .minimal-footer { background: #000000; padding: 30px 5%; color: rgba(255, 255, 255, 0.4); border-top: 1px solid rgba(255, 255, 255, 0.05); margin-top: auto; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+        .footer-logo-refined { font-family: var(--font-display); font-size: 18px; font-weight: 900; color: #fff; text-decoration: none; letter-spacing: -0.5px; }
+        .footer-logo-refined span { color: var(--amber); }
+        .footer-nav-refined { display: flex; gap: 20px; }
+        .footer-nav-refined a { color: rgba(255, 255, 255, 0.5); text-decoration: none; font-family: var(--font-mono); font-size: 9px; text-transform: uppercase; letter-spacing: 1.5px; }
+        .footer-nav-refined a:hover { color: #fff; }
+        .footer-copy { font-size: 9px; letter-spacing: 1px; font-family: var(--font-mono); }
+
+        /* MODAL OVERLAY (Back Butonsuz) */
+        .overlay { display: none; position: fixed; inset: 0; z-index: 2000; background: var(--bg); overflow-y: auto; padding: 60px 40px; cursor: pointer; }
+        #modalContent { max-width: 700px; margin: 0 auto; color: #1a1916; cursor: default; }
+
+        @media (max-width: 768px) {
+            .footer-content { flex-direction: column; gap: 20px; }
+            .about-refined { flex-direction: column; text-align: center; padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="nav-logo">Terroir<span>.</span>Tales</a>
+        <div class="nav-right">
+            <ul class="nav-links">
+                <li><a href="#artifacts" data-key="nav_art">Artifacts</a></li>
+                <li><a href="#">Podcast</a></li>
+                <li><a href="#about" data-key="nav_about">About</a></li>
+            </ul>
+            <button class="lang-btn" onclick="toggleLang()" id="langBtn">TR</button>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-eyebrow" data-key="hero_eye">FOOD · SCIENCE · CULTURE · HISTORY</div>
+            <h1 class="hero-title" id="heroTitle">A Thousand Years<br><em>Behind Every Bite.</em></h1>
+            <p class="hero-tagline" id="heroTag">"Discover the alchemy of ancient kitchens."</p>
+        </div>
+    </div>
+
+    <main>
+        <a href="#" class="podcast-banner">
+            <div class="podcast-icon">🎙</div>
+            <div class="podcast-info">
+                <div class="podcast-label" data-key="pod_eye">Podcast Series · Echoes of the Hearth</div>
+                <div class="podcast-title" id="podTitle">Explore the 10,000-year journey of human history.</div>
+                <div class="podcast-subtext" data-key="pod_sub">Listen on Spotify, Apple, and Google Podcasts.</div>
+            </div>
+            <div class="podcast-play">▶</div>
+        </a>
+
+        <div class="tags-row" id="tagsRow"></div>
+
+        <div class="section-header" id="artifacts">
+            <h2 class="section-title-h" data-key="sec_art">Artifacts</h2>
+        </div>
+        
+        <div class="scroll-row" id="storyGrid"></div>
+
+        <div class="section-header">
+            <h2 class="section-title-h" data-key="sec_ig">On Instagram</h2>
+        </div>
+        
+        <div class="ig-scroll-row">
+            <div class="ig-item"><img src="https://images.unsplash.com/photo-1599839575945-a9e5af0c3fa5?q=80&w=400" alt="IG 1"></div>
+            <div class="ig-item"><img src="https://images.unsplash.com/photo-1610738047915-0d2df082dc0a?q=80&w=400" alt="IG 2"></div>
+            <div class="ig-item"><img src="https://images.unsplash.com/photo-1533000755967-874e40263f33?q=80&w=400" alt="IG 3"></div>
+            <div class="ig-item"><img src="https://images.unsplash.com/photo-1600080806145-885ecb3daee3?q=80&w=400" alt="IG 4"></div>
+            <div class="ig-item"><img src="https://images.unsplash.com/photo-1590059306013-176f1648a706?q=80&w=400" alt="IG 5"></div>
+        </div>
+
+        <div class="section-header">
+            <h2 class="section-title-h" data-key="sec_quote">Today's Table</h2>
+        </div>
+
+        <div class="daily-quote-wrapper">
+            <p class="dq-text" id="dqText">"Everyone eats and drinks, yet only a few appreciate the taste."</p>
+            <p class="dq-author" id="dqAuthor">— Confucius</p>
+        </div>
+
+        <div class="about-refined" id="about">
+            <div class="about-avatar-refined">TT</div>
+            <div class="about-content-refined">
+                <h2 class="about-title-refined">Terroir Tales<span>.</span></h2>
+                <p id="aboutBio" style="color: var(--text-2); font-size: 15px;">Where history, science and culture meet at the table. Each story uncovers thousands of years of history behind a food, a technique, or a habit.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="minimal-footer">
+        <div class="footer-content">
+            <a href="#" class="footer-logo-refined">Terroir<span>.</span>Tales</a>
+            <div class="footer-nav-refined">
+                <a href="#artifacts" data-key="nav_art">Stories</a>
+                <a href="#">Podcast</a>
+                <a href="#">Instagram</a>
+                <a href="#about" data-key="nav_about">About</a>
+            </div>
+            <div class="footer-copy">© 2026 ALL RIGHTS RESERVED</div>
+        </div>
+    </footer>
+
+    <div class="overlay" id="overlay" onclick="closeModal()">
+        <div id="modalContent" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <script>
+        let LANG = 'EN';
+        const i18n = {
+            EN: {
+                nav_art: "Artifacts", nav_about: "About",
+                hero_eye: "FOOD · SCIENCE · CULTURE · HISTORY",
+                hero_title: "A Thousand Years<br><em>Behind Every Bite.</em>",
+                hero_tag: "\"Discover the alchemy of ancient kitchens.\"",
+                pod_eye: "Podcast Series · Echoes of the Hearth",
+                pod_title: "Explore the 10,000-year journey of human history through the lens of taste.",
+                pod_sub: "Access all episodes on Spotify, Apple, and Google Podcasts.",
+                sec_art: "Artifacts", sec_ig: "On Instagram", sec_quote: "Today's Table",
+                dq_text: "\"Everyone eats and drinks, yet only a few appreciate the taste.\"",
+                dq_auth: "— Confucius",
+                about_bio: "Where history, science and culture meet at the table. Each story uncovers thousands of years of history behind a food, a technique, or a habit.",
+                tags: ["All", "Stories", "Field Notes", "Distilled Thoughts"]
+            },
+            TR: {
+                nav_art: "Buluntular", nav_about: "Hakkında",
+                hero_eye: "GIDA · BİLİM · KÜLTÜR · TARİH",
+                hero_title: "Her Lokmanın Ardında<br><em>Bin Yıllık Bir Hikaye.</em>",
+                hero_tag: "\"Antik mutfakların simyasını keşfedin.\"",
+                pod_eye: "Podcast Serisi · Ocağın Yankıları",
+                pod_title: "İnsanlık tarihinin 10.000 yıllık yolculuğunu lezzet penceresinden keşfedin.",
+                pod_sub: "Tüm bölümlere Spotify ve Apple Podcasts üzerinden ulaşın.",
+                sec_art: "Buluntular", sec_ig: "Instagram", sec_quote: "Günün Sofrası",
+                dq_text: "\"Herkes yer ve içer, ancak tadını gerçekten alan çok azdır.\"",
+                dq_auth: "— Konfüçyüs",
+                about_bio: "Tarih, bilim ve kültürün sofrada buluştuğu nokta. Her hikaye bir yemeğin binlerce yıllık geçmişini ortaya çıkarıyor.",
+                tags: ["Tümü", "Hikayeler", "Saha Notları", "Düşünceler"]
+            }
+        };
+
+        const POSTS = [
+            {id:'fire', title: {EN:'Fire.', TR:'Ateş.'}, category: {EN:'Stories', TR:'Hikayeler'}, emoji:'🔥', img:'https://images.unsplash.com/photo-1502613374390-8da7aa532177?w=800', desc: {EN:'1.8 million years ago, fire rewired the human brain.', TR:'1.8 milyon yıl önce ateş, insan beynini yeniden şekillendirdi.'}},
+            {id:'salt', title: {EN:'Salt.', TR:'Tuz.'}, category: {EN:'Field Notes', TR:'Saha Notları'}, emoji:'🧂', img:'https://images.unsplash.com/photo-1508603673193-4a11cba908fb?w=800', desc: {EN:'The ancient white gold that built empires.', TR:'İmparatorluklar kuran antik beyaz altın.'}},
+            {id:'grain', title: {EN:'Grain.', TR:'Tahıl.'}, category: {EN:'Stories', TR:'Hikayeler'}, emoji:'🌾', img:'https://images.unsplash.com/photo-1501430654243-c934cec2e1c0?w=800', desc: {EN:'How domesticated seeds sowed the first societies.', TR:'Evcilleştirilen tohumlar ilk toplumları nasıl yeşertti?'}},
+            {id:'clay', title: {EN:'Clay.', TR:'Kil.'}, category: {EN:'Distilled Thoughts', TR:'Düşünceler'}, emoji:'🏺', img:'https://images.unsplash.com/photo-1610738047915-0d2df082dc0a?w=800', desc: {EN:'Pottery changed everything, from boiling to stews.', TR:'Çömlekçilik her şeyi değiştirdi.'}}
+        ];
+
+        function toggleLang() {
+            LANG = LANG === 'EN' ? 'TR' : 'EN';
+            document.getElementById('langBtn').textContent = LANG === 'EN' ? 'TR' : 'EN';
+            updateContent();
+        }
+
+        function updateContent() {
+            const t = i18n[LANG];
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (t[key]) el.textContent = t[key];
+            });
+            document.getElementById('heroTitle').innerHTML = t.hero_title;
+            document.getElementById('heroTag').textContent = t.hero_tag;
+            document.getElementById('podTitle').textContent = t.pod_title;
+            document.getElementById('dqText').textContent = t.dq_text;
+            document.getElementById('dqAuthor').textContent = t.dq_auth;
+            document.getElementById('aboutBio').textContent = t.about_bio;
+            renderTags();
+            renderStories();
+        }
+
+        function renderTags() {
+            const row = document.getElementById('tagsRow');
+            const categories = i18n[LANG].tags;
+            const filterKeys = ['all', 'Stories', 'Field Notes', 'Distilled Thoughts'];
+            row.innerHTML = categories.map((cat, i) => `
+                <button class="tag ${i === 0 ? 'active' : ''}" onclick="filterStories('${filterKeys[i]}', this)">${cat}</button>
+            `).join('');
+        }
+
+        function renderStories(filter = 'all') {
+            const grid = document.getElementById('storyGrid');
+            const filtered = filter === 'all' ? POSTS : POSTS.filter(p => p.category.EN === filter);
+            grid.innerHTML = filtered.map(p => `
+                <div class="card" onclick="openModal('${p.id}')">
+                    <div class="card-img-wrap"><img src="${p.img}" alt="${p.title[LANG]}"></div>
+                    <div class="card-body">
+                        <span class="card-tag">${p.category[LANG]}</span>
+                        <h3 class="card-title">${p.title[LANG]}</h3>
+                        <p class="card-desc">${p.desc[LANG]}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterStories(category, el) {
+            document.querySelectorAll('.tag').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            renderStories(category);
+        }
+
+        function openModal(id) {
+            const p = POSTS.find(x => x.id === id);
+            document.getElementById('modalContent').innerHTML = `<h1 style="font-family: var(--font-display); font-size: 50px; color: var(--amber); margin-bottom: 15px;">${p.emoji} ${p.title[LANG]}</h1><p style="font-size: 18px;">${p.desc[LANG]}</p>`;
+            document.getElementById('overlay').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('overlay').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        updateContent();
+    </script>
+</body>
+</html>

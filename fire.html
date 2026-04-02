@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fire. Humanity's First Culinary Revolution — Terroir Tales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --amber: #e09132; --bg: #F5F0E8; --text: #1a1916; --text-2: #5a5850; 
+            --border: rgba(26,25,22,0.1); --font-display: 'Playfair Display', serif; 
+            --font-body: 'DM Sans', sans-serif; --font-mono: 'DM Mono', monospace; 
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.55; overflow-x: hidden; }
+
+        /* --- Progress Bar --- */
+        #progress-container { position: fixed; top: 55px; left: 0; width: 100%; height: 2px; background: transparent; z-index: 1001; }
+        #progress-bar { height: 100%; background: var(--amber); width: 0%; transition: width 0.1s; }
+
+        /* Navigation */
+        nav { position: fixed; top: 0; width: 100%; height: 55px; background: rgba(245, 240, 232, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 25px; z-index: 1000; justify-content: space-between; }
+        .nav-left { display: flex; gap: 12px; align-items: center; }
+        .back-btn, .lang-btn { text-decoration: none; color: var(--text); font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; border: 1px solid var(--text); padding: 4px 10px; transition: 0.2s; cursor: pointer; background: transparent; }
+        .back-btn:hover, .lang-btn:hover { background: var(--text); color: #fff; }
+
+        /* Hero */
+        .article-hero { position: relative; height: 55vh; width: 100%; overflow: hidden; }
+        .article-hero img { width: 100%; height: 100%; object-fit: cover; }
+        .article-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,25,22,1) 0%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 25px 8%; }
+        .article-cat { font-family: var(--font-mono); font-size: 10px; color: var(--amber); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
+        .article-h1 { font-family: var(--font-display); font-size: clamp(26px, 5vw, 48px); color: #fff; line-height: 1.1; font-weight: 900; }
+        .article-h1 em { color: var(--amber); font-style: italic; font-weight: 400; }
+
+        /* Content Container */
+        .article-container { max-width: 680px; margin: 0 auto; padding: 40px 20px 60px; }
+        .lead-text { font-family: var(--font-display); font-size: 19px; line-height: 1.5; font-style: italic; color: var(--text); margin-bottom: 25px; border-bottom: 1px solid var(--border); padding-bottom: 25px; }
+
+        /* Typography Refinement */
+        .dropcap { float: left; font-family: var(--font-display); font-size: 65px; line-height: 45px; padding-top: 5px; padding-right: 12px; color: var(--amber); font-weight: 900; }
+        p { font-size: 16px; margin-bottom: 18px; color: #2e2d29; }
+        h2 { font-family: var(--font-display); font-size: 26px; margin: 45px 0 15px; font-weight: 700; color: var(--text); }
+        sup { color: var(--amber); font-family: var(--font-mono); font-size: 9px; vertical-align: super; }
+
+        /* Caption Style */
+        .img-caption { font-family: var(--font-mono); font-size: 10px; color: var(--text-2); text-transform: uppercase; margin-top: -10px; margin-bottom: 25px; display: block; opacity: 0.8; }
+
+        /* Blocks */
+        .fact-box { background: #fff; border-left: 3px solid var(--amber); padding: 20px; border-radius: 8px; margin: 25px 0; font-size: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+        .fact-label { font-family: var(--font-mono); font-size: 9px; color: var(--amber); text-transform: uppercase; font-weight: 700; margin-bottom: 5px; display: block; }
+        .pull-quote { margin: 40px 0; padding: 30px; background: #1a1916; color: #fff; border-radius: 12px; text-align: center; }
+        .pull-quote p { font-family: var(--font-display); font-size: 20px; font-style: italic; color: #fff; margin-bottom: 5px; }
+        .pull-quote cite { font-family: var(--font-mono); font-size: 10px; color: var(--amber); text-transform: uppercase; font-style: normal; }
+
+        .divider { text-align: center; margin: 30px 0; color: var(--amber); opacity: 0.4; font-size: 18px; }
+
+        /* Sources Box */
+        .sources-section { margin-top: 50px; padding: 25px; background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+        .sources-title { font-family: var(--font-mono); font-size: 10px; color: var(--amber); text-transform: uppercase; margin-bottom: 15px; font-weight: 700; }
+        .sources-list { list-style: none; font-family: var(--font-mono); font-size: 11px; color: var(--text-2); line-height: 1.5; }
+        .sources-list li { margin-bottom: 8px; padding-left: 15px; position: relative; }
+        .sources-list li::before { content: '—'; position: absolute; left: 0; color: var(--amber); }
+
+        .story-nav { display: flex; justify-content: space-between; margin-top: 50px; border-top: 1px solid var(--text); padding-top: 25px; }
+        .nav-link { text-decoration: none; color: var(--text); font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; border: 1px solid var(--text); padding: 6px 15px; transition: 0.3s; }
+        .nav-link:hover { background: var(--text); color: #fff; }
+
+        footer { background: #000; padding: 40px; text-align: center; color: #555; font-family: var(--font-mono); font-size: 9px; }
+    </style>
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <nav>
+        <div class="nav-left"><a href="index.html" class="back-btn">← Archive</a></div>
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 14px;">Terroir<span>.</span>Tales</div>
+        <button class="lang-btn" onclick="toggleLanguage()" id="langToggle">TR</button>
+    </nav>
+
+    <div class="article-hero">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&q=80" alt="Fire">
+        <div class="article-hero-overlay">
+            <span class="article-cat" id="artCat">Artifact 01 — History</span>
+            <h1 class="article-h1" id="artTitle">Fire.<br><em>Humanity's First Culinary Revolution.</em></h1>
+        </div>
+    </div>
+
+    <div class="article-container">
+        <span class="img-caption" id="capHero">Fig 1. The primordial spark that changed human evolution.</span>
+        <p class="lead-text" id="artLead"></p>
+        <div id="artContent"></div>
+
+        <div class="sources-section">
+            <div class="sources-title" id="srcTitle">References & Further Reading</div>
+            <ul class="sources-list" id="srcList"></ul>
+        </div>
+
+        <div class="story-nav">
+            <a href="index.html" class="nav-link" id="navBack">← Archive</a>
+            <a href="grain.html" class="nav-link" id="navNext">Next Story →</a>
+        </div>
+    </div>
+
+    <footer>
+        <div style="font-family: var(--font-display); font-size: 16px; color: #fff; margin-bottom: 8px;">Terroir<span>.</span>Tales</div>
+        <div>© 2026 ALL RIGHTS RESERVED</div>
+    </footer>
+
+    <script>
+        let currentLang = 'EN';
+        const data = {
+            EN: {
+                capHero: "Fig 1. The primordial spark that changed human evolution.",
+                cat: "Artifact 01 — History",
+                title: "Fire.<br><em>Humanity's First Culinary Revolution.</em>",
+                lead: "Confucius once said: \"Everyone eats and drinks, yet only a few appreciate the taste.\" But before anyone could appreciate taste, someone had to discover fire. And that discovery didn't just change what we ate — it changed what we became.",
+                body: `
+                    <p><span class="dropcap">I</span>magine a savanna 1.8 million years ago. A bolt of lightning strikes dry grass. A group of early humans watches the flames from a distance — not yet brave enough to approach, but unable to look away. Then, one of them notices something: the animals caught in the fire smell different. Better. Something primal stirs. A hand reaches toward the warmth.</p>
+                    <p>That moment — tentative, terrifying, transformative — is where the story of human cuisine begins. And it's a story that goes far deeper than food.</p>
+                    <div class="divider">🔥</div>
+                    <h2>The Brain That Fire Built</h2>
+                    <p>For most of human prehistory, we were digestive machines. Our gut was enormous, our brain was small, and most of our energy went into breaking down raw plant matter and tough uncooked meat. We were powerful, but not particularly clever.</p>
+                    <p>Fire changed the equation. Cooked food is fundamentally different from raw food — the heat breaks down proteins and starches, making nutrients far easier to absorb. The body no longer needed to spend enormous energy on digestion. That freed-up energy had to go somewhere. It went to the brain.<sup>1</sup></p>
+                    <div class="fact-box">
+                        <span class="fact-label">The Science</span>
+                        <p style="font-size: 15px;">Cooking effectively "pre-digests" food outside the body. A cooked sweet potato delivers nearly twice the calories of a raw one. Over hundreds of thousands of years, this caloric surplus fueled a dramatic expansion of the human brain — from roughly 600cc in Homo habilis to over 1,400cc in modern Homo sapiens.<sup>2</sup></p>
+                    </div>
+                    <p>As our guts shrank and our craniums expanded, something else happened: we had more time. Hunter-gatherers who cooked spent far less time chewing than those who didn't. Chimpanzees spend up to six hours a day chewing raw food. Cooking gave us back those hours — hours that became language, storytelling, art, and eventually, gastronomy.</p>
+                    <div class="divider">🔥</div>
+                    <h2>The First Social Table</h2>
+                    <p>Fire didn't just change our bodies. It changed our relationships. Think about what gathering around a fire means: you must trust the people you're with enough to sleep near an open flame. You share warmth, light, and food.</p>
+                    <p>The campfire was the original dining table, the first living room, the earliest form of community. Archaeological evidence supports this: hearths surrounded by large animal bones — too big for one person to hunt or eat alone. Trust built communities. Fire, in this sense, is the origin of society itself.<sup>3</sup></p>
+                    <div class="pull-quote">
+                        <p>"An instant pleasure created by fire — cooking is the art of carrying a skill refined over time from the past to the present."</p>
+                        <cite>— Deniz Gürsoy<sup>4</sup></cite>
+                    </div>
+                    <div class="divider">🔥</div>
+                    <h2>From Warmth to Worship</h2>
+                    <p>No culture on earth lacks a fire deity. In ancient Greece, Hestia was the goddess of the hearth. In Rome, the Vestal Virgins maintained the sacred flame of Vesta. The fire was Rome's soul. Medieval writers could never describe paradise without the scent of spices — and spices, of course, required fire to release their fragrance. Fire was the bridge between the earthly and the divine.</p>
+                    <h2>Fire and the Birth of Technique</h2>
+                    <p>Early humans didn't simply throw meat on a fire. They experimented. They discovered that wrapping food in leaves created steam (en papillote). They found that burying food in hot ash produced slow, even cooking. They learned that bamboo tubes could hold liquid over flame. These were innovations.</p>
+                    <div class="fact-box">
+                        <span class="fact-label">Archaeological Insight</span>
+                        <p style="font-size: 15px;">Analysis at Göbekli Tepe (10,000 BCE) revealed early grain fermentation, while Çatalhöyük (9,000 years ago) shows dedicated kitchens with clay ovens and stone grinding tools. The kitchen has always been a space of both labor and knowledge.<sup>6,7</sup></p>
+                    </div>
+                    <div class="pull-quote">
+                        <p>"Fire didn't just cook our food. It cooked us — into the social, curious, endlessly inventive creatures we became."</p>
+                    </div>
+                    <p>The Argentine chef Francis Mallmann has built a culinary philosophy around open flame. His work is a recognition that fire cooking produces flavors — the Maillard reaction, caramelization, smoke compounds — that no other technique can replicate.<sup>8</sup></p>
+                `,
+                sources: [
+                    "<sup>1</sup> Richard Wrangham, Catching Fire: How Cooking Made Us Human (2009).",
+                    "<sup>2</sup> Ibid., Wrangham calculates 78% more metabolizable energy in cooked food.",
+                    "<sup>3</sup> Robin Dunbar, Grooming, Gossip, and the Evolution of Language (1996).",
+                    "<sup>4</sup> Deniz Gürsoy, Türk Mutfağı Üzerine Araştırmalar (2004).",
+                    "<sup>6</sup> Oliver Dietrich et al., Feasting at Göbekli Tepe (2012).",
+                    "<sup>7</sup> Ian Hodder, ed., Çatalhöyük Excavations (2013).",
+                    "<sup>8</sup> Francis Mallmann, Seven Fires: Grilling the Argentine Way (2009).",
+                    "<sup>9</sup> Christopher Lynn, Fireside Relaxation and the Social Brain (2014).",
+                    "<sup>10</sup> Ahmet Uhri, Gastroarkeoloji: Ateş (2015)."
+                ],
+                srcTitle: "References & Further Reading",
+                navBack: "← Archive",
+                navNext: "Next Story →"
+            },
+            TR: {
+                capHero: "Şekil 1. İnsan evrimini değiştiren o ilk kıvılcım.",
+                cat: "Buluntu 01 — Tarih",
+                title: "Ateş.<br><em>İnsanlığın İlk Mutfak Devrimi.</em>",
+                lead: "Konfüçyüs bir keresinde şöyle demiştir: \"Herkes yer ve içer, ancak tadını gerçekten alan çok azdır.\" Ama tattan keyif alabilmek için önce birinin ateşi keşfetmesi gerekiyordu. Ve bu keşif sadece ne yediğimizi değil, neye dönüştüğümüzü de değiştirdi.",
+                body: `
+                    <p><span class="dropcap">1</span>.8 milyon yıl önce bir savan hayal edin. Bir yıldırım kuru çimleri tutuşturuyor. Bir grup erken insan alevleri uzaktan izliyor — henüz yaklaşacak kadar cesur değiller ama gözlerini kaçıramıyorlar. Sonra içlerinden biri bir şeyi fark ediyor: ateşte kalan hayvanlar farklı kokuyor. Daha güzel. Primal bir şey harekete geçiyor. Bir el sıcaklığa uzanıyor.</p>
+                    <p>O an — ürkek, korkutucu ve dönüştürücü — insan mutfağının hikayesinin başladığı andır. Ve bu hikaye yemekten çok daha derine uzanır.</p>
+                    <div class="divider">🔥</div>
+                    <h2>Ateşin İnşa Ettiği Beyin</h2>
+                    <p>İnsanlık tarihöncesinin büyük bölümünde sadece sindirim makineleriydik. Bağırsaklarımız devasa, beynimiz küçüktü ve enerjimizin çoğu çiğ bitkileri ve sert etleri sindirmeye gidiyordu. Güçlüydük ama pek zeki değildik.</p>
+                    <p>Ateş denklemi değiştirdi. Pişmiş yiyecekler çiğ yiyeceklerden temelden farklıdır — ısı proteinleri ve nişastayı parçalayarak besinlerin emilimini kolaylaştırır. Vücut artık sindirim için harcadığı enerjiyi beyne yönlendirebiliyordu.<sup>1</sup></p>
+                    <div class="fact-box">
+                        <span class="fact-label">Bilimsel Veri</span>
+                        <p style="font-size: 15px;">Pişirme işlemi yiyeceği vücut dışında \"önceden sindirir\". Pişmiş bir tatlı patates, çiğ olanın neredeyse iki katı kalori sağlar. Yüz binlerce yıl içinde bu kalori fazlası, insan beyninin 600cc'den 1,400cc üzerine çıkmasını sağladı.<sup>2</sup></p>
+                    </div>
+                    <p>Bağırsaklarımız küçülüp kafatasımız genişlerken başka bir şey daha oldu: daha fazla vaktimiz oldu. Şempanzeler günde altı saatlerini çiğ yiyecekleri çiğnemekle geçirirler. Pişirmek bize o saatleri geri verdi — dile, hikayelere ve gastronomiye dönüşen saatleri.</p>
+                    <div class="divider">🔥</div>
+                    <h2>İlk Sosyal Masa</h2>
+                    <p>Ateş sadece vücudumuzu değil, ilişkilerimizi de değiştirdi. Bir ateşin etrafında toplanmak demek, yanındaki insanlara açık bir alevin yanında uyuyacak kadar güvenmek demektir. Sıcaklığı, ışığı ve yemeği paylaşırsınız.</p>
+                    <p>Kamp ateşi orijinal yemek masasıydı; ilk oturma odası ve topluluğun en erken biçimiydi. Arkeolojik kanıtlar bunu destekliyor: dev hayvan kemikleriyle çevrili ocaklar, iş birliği ve güvenin merkezi haline geldi. Ateş, toplumun kökenidir.<sup>3</sup></p>
+                    <div class="pull-quote">
+                        <p>\"Ateşin yarattığı anlık bir haz — yemek pişirmek, zamanla rafine edilmiş bir beceriyi bugüne taşıma sanatıdır.\"</p>
+                        <cite>— Deniz Gürsoy<sup>4</sup></cite>
+                    </div>
+                    <div class="divider">🔥</div>
+                    <h2>Sıcaklıktan Tapınmaya</h2>
+                    <p>Dünyadaki hiçbir kültür ateş tanrısından yoksun değildir. Antik Yunan'da Hestia ocağın tanrıçasıyken, Roma'da Vesta'nın kutsal alevi şehrin ruhu olarak kabul edilirdi. Ateş sadece sıcaklık değildi; dünyevi olanla ilahi olan arasındaki köprüydü.</p>
+                    <h2>Ateş ve Tekniğin Doğuşu</h2>
+                    <p>Atalarımız eti sadece ateşe atmadı. Deneyler yaptılar. Yiyecekleri yapraklara sararak buharda pişirmeyi (en papillote), sıcak kül altında yavaş pişirmeyi keşfettiler. Bunlar kaza değil, inovasyondu.</p>
+                    <div class="fact-box">
+                        <span class="fact-label">Arkeolojik Bakış</span>
+                        <p style="font-size: 15px;">Göbekli Tepe (M.Ö. 10.000) analizleri erken tahıl fermentasyonunu gösterirken, Çatalhöyük (9.000 yıl önce) özel fırınlı mutfakların varlığını kanıtlar. Mutfak her zaman bir bilgi alanı olmuştur.<sup>6,7</sup></p>
+                    </div>
+                    <div class="pull-quote">
+                        <p>\"Ateş sadece yemeğimizi pişirmedi. Bizi biz yaptı — bugün olduğumuz sosyal, meraklı ve yaratıcı canlılara dönüştürdü.\"</p>
+                    </div>
+                    <p>Francis Mallmann gibi şeflerin mutfak felsefesi, duman ve ateşin başka hiçbir teknikle taklit edilemeyecek tatlar (Maillard reaksiyonu gibi) ürettiğinin kanıtıdır.<sup>8</sup></p>
+                `,
+                sources: [
+                    "<sup>1</sup> Richard Wrangham, Catching Fire: How Cooking Made Us Human (2009).",
+                    "<sup>2</sup> Ibid., Pişmiş gıdanın %78 daha fazla enerji sağladığına dair veri.",
+                    "<sup>3</sup> Robin Dunbar, Grooming, Gossip, and the Evolution of Language (1996).",
+                    "<sup>4</sup> Deniz Gürsoy, Türk Mutfağı Üzerine Araştırmalar (2004).",
+                    "<sup>6</sup> Oliver Dietrich et al., Göbekli Tepe'de Kült ve Şölenler (2012).",
+                    "<sup>7</sup> Ian Hodder, ed., Çatalhöyük Excavations (2013).",
+                    "<sup>8</sup> Francis Mallmann, Seven Fires (2009).",
+                    "<sup>9</sup> Christopher Lynn, Ateş Başı Rahatlaması ve Sosyal Beyin (2014).",
+                    "<sup>10</sup> Ahmet Uhri, Gastroarkeoloji: Ateş (2015)."
+                ],
+                srcTitle: "Kaynakça & Okuma Listesi",
+                navBack: "← Arşiv",
+                navNext: "Sıradaki: Tahıl →"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'EN' ? 'TR' : 'EN';
+            document.getElementById('langToggle').textContent = currentLang === 'EN' ? 'TR' : 'EN';
+            updatePage();
+        }
+
+        function updatePage() {
+            const l = data[currentLang];
+            document.getElementById('capHero').textContent = l.capHero;
+            document.getElementById('artCat').textContent = l.cat;
+            document.getElementById('artTitle').innerHTML = l.title;
+            document.getElementById('artLead').textContent = l.lead;
+            document.getElementById('artContent').innerHTML = l.body;
+            document.getElementById('srcTitle').textContent = l.srcTitle;
+            document.getElementById('navBack').textContent = l.navBack;
+            document.getElementById('navNext').textContent = l.navNext;
+            const list = document.getElementById('srcList');
+            list.innerHTML = l.sources.map(s => `<li>${s}</li>`).join('');
+        }
+
+        // Scroll Progress Bar Logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        updatePage();
+    </script>
+</body>
+</html>

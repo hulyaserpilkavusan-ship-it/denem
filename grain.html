@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grain. The Seed That Built Civilization — Terroir Tales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --amber: #e09132; --bg: #F5F0E8; --text: #1a1916; --text-2: #5a5850; 
+            --border: rgba(26,25,22,0.1); --font-display: 'Playfair Display', serif; 
+            --font-body: 'DM Sans', sans-serif; --font-mono: 'DM Mono', monospace; 
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.55; overflow-x: hidden; }
+
+        /* --- Progress Bar --- */
+        #progress-container { position: fixed; top: 55px; left: 0; width: 100%; height: 2px; background: transparent; z-index: 1001; }
+        #progress-bar { height: 100%; background: var(--amber); width: 0%; transition: width 0.1s; }
+
+        /* Navigation */
+        nav { position: fixed; top: 0; width: 100%; height: 55px; background: rgba(245, 240, 232, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 25px; z-index: 1000; justify-content: space-between; }
+        .nav-left { display: flex; gap: 12px; align-items: center; }
+        .back-btn, .lang-btn { text-decoration: none; color: var(--text); font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; border: 1px solid var(--text); padding: 4px 10px; transition: 0.2s; cursor: pointer; background: transparent; }
+        .back-btn:hover, .lang-btn:hover { background: var(--text); color: #fff; }
+
+        /* Hero */
+        .article-hero { position: relative; height: 55vh; width: 100%; overflow: hidden; }
+        .article-hero img { width: 100%; height: 100%; object-fit: cover; }
+        .article-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,25,22,1) 0%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 25px 8%; }
+        .article-cat { font-family: var(--font-mono); font-size: 10px; color: var(--amber); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
+        .article-h1 { font-family: var(--font-display); font-size: clamp(26px, 5vw, 48px); color: #fff; line-height: 1.1; font-weight: 900; }
+        .article-h1 em { color: var(--amber); font-style: italic; font-weight: 400; }
+
+        /* Content Container */
+        .article-container { max-width: 680px; margin: 0 auto; padding: 40px 20px 60px; }
+        .lead-text { font-family: var(--font-display); font-size: 19px; line-height: 1.5; font-style: italic; color: var(--text); margin-bottom: 25px; border-bottom: 1px solid var(--border); padding-bottom: 25px; }
+
+        /* Typography Refinement */
+        .dropcap { float: left; font-family: var(--font-display); font-size: 65px; line-height: 45px; padding-top: 5px; padding-right: 12px; color: var(--amber); font-weight: 900; }
+        p { font-size: 16px; margin-bottom: 18px; color: #2e2d29; }
+        h2 { font-family: var(--font-display); font-size: 26px; margin: 45px 0 15px; font-weight: 700; color: var(--text); }
+        sup { color: var(--amber); font-family: var(--font-mono); font-size: 9px; vertical-align: super; }
+
+        /* Caption Style */
+        .img-caption { font-family: var(--font-mono); font-size: 10px; color: var(--text-2); text-transform: uppercase; margin-top: -10px; margin-bottom: 25px; display: block; opacity: 0.8; }
+
+        /* Blocks */
+        .fact-box { background: #fff; border-left: 3px solid var(--amber); padding: 20px; border-radius: 8px; margin: 25px 0; font-size: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+        .fact-label { font-family: var(--font-mono); font-size: 9px; color: var(--amber); text-transform: uppercase; font-weight: 700; margin-bottom: 5px; display: block; }
+        .pull-quote { margin: 40px 0; padding: 30px; background: #1a1916; color: #fff; border-radius: 12px; text-align: center; }
+        .pull-quote p { font-family: var(--font-display); font-size: 20px; font-style: italic; color: #fff; margin-bottom: 5px; }
+        .pull-quote cite { font-family: var(--font-mono); font-size: 10px; color: var(--amber); text-transform: uppercase; font-style: normal; }
+
+        .divider { text-align: center; margin: 30px 0; color: var(--amber); opacity: 0.4; font-size: 18px; }
+
+        /* Sources Box */
+        .sources-section { margin-top: 50px; padding: 25px; background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+        .sources-title { font-family: var(--font-mono); font-size: 10px; color: var(--amber); text-transform: uppercase; margin-bottom: 15px; font-weight: 700; }
+        .sources-list { list-style: none; font-family: var(--font-mono); font-size: 11px; color: var(--text-2); line-height: 1.5; }
+        .sources-list li { margin-bottom: 8px; padding-left: 15px; position: relative; }
+        .sources-list li::before { content: '—'; position: absolute; left: 0; color: var(--amber); }
+
+        .story-nav { display: flex; justify-content: space-between; margin-top: 50px; border-top: 1px solid var(--text); padding-top: 25px; }
+        .nav-link { text-decoration: none; color: var(--text); font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; border: 1px solid var(--text); padding: 6px 15px; transition: 0.3s; }
+        .nav-link:hover { background: var(--text); color: #fff; }
+
+        footer { background: #000; padding: 40px; text-align: center; color: #555; font-family: var(--font-mono); font-size: 9px; }
+    </style>
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <nav>
+        <div class="nav-left"><a href="fire.html" class="back-btn">← Prev</a></div>
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 14px;">Terroir<span>.</span>Tales</div>
+        <button class="lang-btn" onclick="toggleLanguage()" id="langToggle">TR</button>
+    </nav>
+
+    <div class="article-hero">
+        <img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=1600&q=80" alt="Grain">
+        <div class="article-hero-overlay">
+            <span class="article-cat" id="artCat">Artifact 02 — Agriculture</span>
+            <h1 class="article-h1" id="artTitle">Grain.<br><em>The Seed That Built Civilization.</em></h1>
+        </div>
+    </div>
+
+    <div class="article-container">
+        <span class="img-caption" id="capHero">Fig 1. Wild emmer wheat, the ancestor of modern grain.</span>
+        <p class="lead-text" id="artLead"></p>
+        <div id="artContent"></div>
+
+        <div class="sources-section">
+            <div class="sources-title" id="srcTitle">References & Further Reading</div>
+            <ul class="sources-list" id="srcList"></ul>
+        </div>
+
+        <div class="story-nav">
+            <a href="fire.html" class="nav-link" id="navBack">← Previous</a>
+            <a href="pot-story.html" class="nav-link" id="navNext">Next Story →</a>
+        </div>
+    </div>
+
+    <footer>
+        <div style="font-family: var(--font-display); font-size: 16px; color: #fff; margin-bottom: 8px;">Terroir<span>.</span>Tales</div>
+        <div>© 2026 ALL RIGHTS RESERVED</div>
+    </footer>
+
+    <script>
+        let currentLang = 'EN';
+        const data = {
+            EN: {
+                capHero: "Fig 1. Wild emmer wheat, the ancestor of modern grain.",
+                cat: "Artifact 02 — Agriculture",
+                title: "Grain.<br><em>The Seed That Built Civilization.</em>",
+                lead: "From Sumer to Egypt — how a single crop rewrote the human story. Writing was not invented to record poetry or prayers. It was invented to count grain.",
+                body: `
+                    <p><span class="dropcap">W</span>riting was not invented to record poetry or prayers. It was invented to count grain. That single fact tells you almost everything you need to know about the relationship between humanity and its most important crop — and about the civilizations that rose, fought, worshipped, and feasted in its name.</p>
+                    <p>We've already traced fire's role in making us human, and the clay pot's role in inventing the recipe. But neither fire nor pot would have mattered without something to put inside them. That something was grain — and the story of how it moved from wild hillside to temple storehouse is the story of civilization itself.</p>
+                    <div class="divider">🌾</div>
+                    <h2>Sumer. The First Table.</h2>
+                    <p>The Sumerians gave us a remarkable list of firsts: mathematics, astronomy, urban planning, literature, law. But their most consequential innovation may have been the systematic storage and redistribution of food. In Uruk, the agricultural output was dedicated to Inanna, the goddess of heaven. Grain was harvested, processed into flour and beer, and redistributed equally to citizens at regular intervals. It was, in essence, the world's first welfare state.<sup>1</sup></p>
+                    <div class="fact-box">
+                        <span class="fact-label">The oldest written recipe</span>
+                        <p style="font-size: 15px;">The world's oldest surviving recipes are Sumerian (c. 1,700 BCE). They describe meat boiled in salted water with onion, celery, and leek — and soups made from broth, fat, milk, water, and garlic. These are the recognizable ancestors of every stew ever made.<sup>2</sup></p>
+                    </div>
+                    <p>Grain was so central that it shaped mythology. When Inanna chose a husband, she chose the farmer over the herdsman — cultivation over conquest. The first cuneiform marks were not thoughts of poets; they were grain tallies. Civilization, in its earliest written form, was a receipt for barley.</p>
+                    <p>Sumerian beer deserves its own paragraph. 40% of all grain production went to brewing. Sixteen varieties have been identified — eight wheat-based, eight barley-based. It was protein, calories, and hydration in a single vessel. Temple workers were paid partly in beer.<sup>3</sup></p>
+                    <div class="fact-box">
+                        <span class="fact-label">The world's oldest dinner menu</span>
+                        <p style="font-size: 15px;">Sumerian tablets preserve what may be the earliest written dinner menu. Protein: chicken, duck, pigeon, lamb, goat, beef, fish. Garnish: sesame oil. Sides: dates, cucumber, pistachios, apricot, dried fruit. Drink: wine made from sesame seeds.</p>
+                    </div>
+                    <p>And then there is the dish that appears in the Epic of Gilgamesh — fried flatbread in sesame oil. The wild man Enkidu develops a taste for it. It is, in the oldest surviving work of literature, the moment a human being discovers comfort food.</p>
+                    <div class="divider">🏛️</div>
+                    <h2>Hittites. Sacred Bread.</h2>
+                    <p>The Hittites of Anatolia left us something unusual: a king's will that mentions food and religion in the same breath. "You shall serve the gods with submission," it reads. "Attend the ceremonies where bread, wine, meat soup and bulgur are given." For the Hittites, the ritual meal was worship.<sup>4</sup></p>
+                    <p>They had approximately 180 varieties of bread: sesame, apple, bean, and bread flavored with <i>gamun</i> (cumin). They anointed god statues with oil and honey so that richness would flow from the divine mouth. King Midas's burial site revealed a heavily spiced stew of sheep or goat, slow-cooked and shredded, served with lentils — a recognizably Anatolian dish that survived three thousand years.</p>
+                    <div class="pull-quote">
+                        <p>"You shall serve the gods with submission... Attend the ceremonies where bread, wine, meat soup and bulgur are given."</p>
+                        <cite>— Hittite royal will, c. 1,400 BCE</cite>
+                    </div>
+                    <div class="divider">🏺</div>
+                    <h2>Egypt. Bread, Beer, and the Afterlife.</h2>
+                    <p>In ancient Egypt, grain was theology. The dead were buried with it, and tomb paintings show it in extraordinary detail. The hieroglyph for "sweet" depicted a carob pod, but grain carried the deepest symbolic weight: the promise that life would continue.<sup>5</sup></p>
+                    <div class="fact-box">
+                        <span class="fact-label">What fed the pyramid builders?</span>
+                        <p style="font-size: 15px;">Archaeological excavations at Heit el-Ghurab revealed the diet: 4,000 lbs of meat consumed daily, and 4-5 liters of beer per worker. Construction required the slaughter of 21,900 cattle and 54,750 sheep/goats. These were not slaves, but a well-fed workforce.<sup>6</sup></p>
+                    </div>
+                    <p>Egyptian bread was leavened — a significant advance. They discovered that allowing dough to ferment produced something softer and more complex. They also discovered that salt was essential to making yeast work. Foie gras was also invented here (c. 2,500 BCE) through gavage (force-feeding). The most controversial dish on modern tasting menus has a 4,500-year history in the Nile Delta.</p>
+                    <div class="divider">🌾</div>
+                    <p>The Egyptians built the pyramids on bread and beer — as an engineering fact. Grain was the fuel, the currency, and the architecture of the ancient world. The person who controls the granary controls the city. The person who controls the city speaks for the gods.</p>
+                `,
+                sources: [
+                    "<sup>1</sup> Gwendolyn Leick, Mesopotamia: The Invention of the City (2001).",
+                    "<sup>2</sup> Jean Bottéro, The Oldest Cuisine in the World (2004).",
+                    "<sup>3</sup> Delwen Samuel, Archaeology of Ancient Egyptian Beer (1996).",
+                    "<sup>4</sup> Trevor Bryce, Life and Society in the Hittite World (2002).",
+                    "<sup>5</sup> John Nunn, Ancient Egyptian Medicine (1996).",
+                    "<sup>6</sup> Mark Lehner and Zahi Hawass, Giza and the Pyramids (2017)."
+                ],
+                srcTitle: "References & Further Reading",
+                navBack: "← Fire",
+                navNext: "Next Story →"
+            },
+            TR: {
+                capHero: "Şekil 1. Yabani emmer buğdayı, modern tahılın atası.",
+                cat: "Buluntu 02 — Tarım",
+                title: "Tahıl.<br><em>Medeniyeti İnşa Eden Tohum.</em>",
+                lead: "Sümer'den Mısır'a — tek bir ürünün insanlık hikayesini nasıl yeniden yazdığının öyküsü. Yazı, şiirleri veya duaları kaydetmek için değil; tahılı saymak için icat edildi.",
+                body: `
+                    <p><span class="dropcap">Y</span>azı, şiirleri veya duaları kaydetmek için icat edilmedi. Tahılı saymak için icat edildi. Bu tek gerçek, insanlık ile en önemli ürünü arasındaki ilişki ve onun adına yükselen, savaşan ve ziyafet çeken medeniyetler hakkında bilmeniz gereken her şeyi anlatır.</p>
+                    <p>Ateşin bizi insan yapışını ve kil kabın tarifi icat edişini gördük. Ancak ne ateş ne de kap, içine koyacak bir şey olmadan anlam ifade ederdi. O şey tahıldı ve onun vahşi yamaçlardan tapınak ambarlarına uzanan yolculuğu, medeniyetin ta kendisidir.</p>
+                    <div class="divider">🌾</div>
+                    <h2>Sümer. İlk Sofra.</h2>
+                    <p>Sümerler bize matematik, astronomi ve hukuk gibi pek çok 'ilk' bıraktılar. Ancak en önemli inovasyonları, gıdanın sistematik depolanması ve dağıtılmasıydı. Uruk'ta tarımsal üretim gök tanrıçası İnanna'ya adanırdı. Tahıl hasat edilir, un ve biraya dönüştürülür ve düzenli aralıklarla vatandaşlara eşit olarak dağıtılırdı. Bu, dünyanın ilk 'refah devleti' idi.<sup>1</sup></p>
+                    <div class="fact-box">
+                        <span class="fact-label">Dünyanın en eski yazılı tarifi</span>
+                        <p style="font-size: 15px;">Dünyanın günümüze ulaşan en eski tarifleri Sümerlere aittir (M.Ö. 1700). Tuzlu suda soğan, kereviz ve pırasa ile haşlanan etleri ve sarımsaklı sütlü çorbaları anlatır — bunlar bildiğimiz her türlü yahninin atasıdır.<sup>2</sup></p>
+                    </div>
+                    <p>Tahıl Sümer hayatının o kadar merkezindeydi ki İnanna koca seçerken, üretimi temsil eden çiftçiyi seçti. İlk çivi yazısı işaretleri şiirler değil, tahıl çeteleleriydi. Medeniyet, en erken yazılı formunda, arpa için kesilmiş bir makbuzdu.</p>
+                    <p>Sümer birası tahıl üretiminin yüzde kırkını oluştururdu. On altı farklı tür tanımlanmıştır. Bu bir eğlence içeceği değil; protein, kalori ve sıvı ihtiyacını karşılayan 'sıvı ekmek'ti. Tapınak işçilerinin maaşının bir kısmı bira ile ödenirdi.<sup>3</sup></p>
+                    <div class="fact-box">
+                        <span class="fact-label">Dünyanın en eski akşam yemeği menüsü</span>
+                        <p style="font-size: 15px;">Sümer tabletleri bilinen en eski akşam yemeği menüsünü korur. Protein: tavuk, ördek, kuzu, sığır, balık. Garnitür: susam yağı. Yan lezzetler: hurma, salatalık, fıstık, kayısı. İçecek: susam tohumundan şarap.</p>
+                    </div>
+                    <p>Ve bir de Gılgamış Destanı'nda geçen susam yağında kızarmış yassı ekmek vardır. Vahşi adam Enkidu, medeniyetle tanışınca buna bayılır. Bu, edebiyat tarihindeki ilk 'konfor gıdası' anıdır.</p>
+                    <div class="divider">🏛️</div>
+                    <h2>Hititler. Kutsal Ekmek.</h2>
+                    <p>Anadolu'yu yöneten Hititler (M.Ö. 1600-1200) bize yemek ve dini aynı nefeste anan bir kral vasiyeti bıraktı: "Tanrılara boyun eğerek hizmet edeceksiniz. Ekmek, şarap, etli çorba ve bulgurun verildiği törenlere katılın." Onlar için ritüel yemeği ibadetin kendisiydi.<sup>4</sup></p>
+                    <p>Yaklaşık 180 çeşit ekmekleri vardı: susamlı, elmalı, fasulyeli ve kimyonlu (Sümerce <i>gamun</i>). Tanrı heykellerini yağ ve balla meshederlerdi. Kral Midas'ın mezarındaki kalıntılar, mercimekle sunulan baharatlı bir oğlak yahnisi ortaya çıkardı — bu tarif, üç bin yıl sonra bile Anadolu sofrasında tanınabilir bir yemektir.</p>
+                    <div class="pull-quote">
+                        <p>"Tanrılara boyun eğerek hizmet edeceksiniz… Ekmek ve şarap, etli çorba ve bulgur verdikleri törenlere katılınız."</p>
+                        <cite>— Hitit kraliyet vasiyeti, M.Ö. 1400 civarı</cite>
+                    </div>
+                    <div class="divider">🏺</div>
+                    <h2>Mısır. Ekmek, Bira ve Ahiret.</h2>
+                    <p>Mısırlılar için tahıl teolojiydi. Ölüler tahılla gömülürdü. Hierogliflerde "tatlı" keçiboynuzu ile temsil edilse de, en derin sembolik ağırlık tahıldaydı: yaşamın devam edeceği sözü.<sup>5</sup></p>
+                    <div class="fact-box">
+                        <span class="fact-label">Piramit inşaatçılarını ne besledi?</span>
+                        <p style="font-size: 15px;">Giza'daki işçiler günde yaklaşık 2 ton et ve 4-5 litre bira tüketiyordu. İnşaat süresince 21.900 sığır ve 54.750 koyun-keçi kesildiği tahmin ediliyor. Onlar köle değil, iyi beslenen, organize bir iş gücüydü.<sup>6</sup></p>
+                    </div>
+                    <p>Mısır ekmeği mayalıydı. Mayanın çalışması için tuzun şart olduğunu keşfettiler. Mayalı ve tuzlu ekmek medeniyetin işaretiydi. Kaz ciğeri (foie gras) M.Ö. 2500'lerde burada icat edildi; kuşları zorla besleme (gavage) tekniği Nil Deltası'nda 4500 yıllık bir geçmişe sahiptir.</p>
+                    <div class="divider">🌾</div>
+                    <p>Mısırlılar piramitleri ekmek ve bira üzerine inşa ettiler. Tahıl yakıttı, para birimiydi ve antik dünyanın mimarisiydi. Ambarı kontrol eden şehri kontrol eder. Şehri kontrol eden tanrılar adına konuşur.</p>
+                `,
+                sources: [
+                    "<sup>1</sup> Gwendolyn Leick, Mezopotamya: Şehrin İcadı (2001).",
+                    "<sup>2</sup> Jean Bottéro, Dünyanın En Eski Mutfağı (2004).",
+                    "<sup>3</sup> Delwen Samuel, Antik Mısır Birası Arkeolojisi (1996).",
+                    "<sup>4</sup> Trevor Bryce, Hitit Dünyasında Yaşam ve Toplum (2002).",
+                    "<sup>5</sup> John Nunn, Antik Mısır Tıbbı (1996).",
+                    "<sup>6</sup> Mark Lehner ve Zahi Hawass, Giza ve Piramitler (2017)."
+                ],
+                srcTitle: "Kaynakça & Okuma Listesi",
+                navBack: "← Ateş",
+                navNext: "Sıradaki Bölüm →"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'EN' ? 'TR' : 'EN';
+            document.getElementById('langToggle').textContent = currentLang === 'EN' ? 'TR' : 'EN';
+            updatePage();
+        }
+
+        function updatePage() {
+            const l = data[currentLang];
+            document.getElementById('capHero').textContent = l.capHero;
+            document.getElementById('artCat').textContent = l.cat;
+            document.getElementById('artTitle').innerHTML = l.title;
+            document.getElementById('artLead').textContent = l.lead;
+            document.getElementById('artContent').innerHTML = l.body;
+            document.getElementById('srcTitle').textContent = l.srcTitle;
+            document.getElementById('navBack').textContent = l.navBack;
+            document.getElementById('navNext').textContent = l.navNext;
+            const list = document.getElementById('srcList');
+            list.innerHTML = l.sources.map(s => `<li>${s}</li>`).join('');
+        }
+
+        // Scroll Progress Bar Logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        updatePage();
+    </script>
+</body>
+</html>

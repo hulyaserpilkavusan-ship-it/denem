@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pot. The Invention That Created Cuisine — Terroir Tales</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --amber: #e09132; --bg: #F5F0E8; --text: #1a1916; --text-2: #5a5850; 
+            --border: rgba(26,25,22,0.1); --font-display: 'Playfair Display', serif; 
+            --font-body: 'DM Sans', sans-serif; --font-mono: 'DM Mono', monospace; 
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.55; overflow-x: hidden; }
+
+        /* --- Progress Bar --- */
+        #progress-container { position: fixed; top: 55px; left: 0; width: 100%; height: 2px; background: transparent; z-index: 1001; }
+        #progress-bar { height: 100%; background: var(--amber); width: 0%; transition: width 0.1s; }
+
+        /* Navigation */
+        nav { position: fixed; top: 0; width: 100%; height: 55px; background: rgba(245, 240, 232, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); display: flex; align-items: center; padding: 0 25px; z-index: 1000; justify-content: space-between; }
+        .nav-left { display: flex; gap: 12px; align-items: center; }
+        .back-btn, .lang-btn { text-decoration: none; color: var(--text); font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; border: 1px solid var(--text); padding: 4px 10px; transition: 0.2s; cursor: pointer; background: transparent; }
+        .back-btn:hover, .lang-btn:hover { background: var(--text); color: #fff; }
+
+        /* Hero */
+        .article-hero { position: relative; height: 55vh; width: 100%; overflow: hidden; }
+        .article-hero img { width: 100%; height: 100%; object-fit: cover; }
+        .article-hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,25,22,1) 0%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 25px 8%; }
+        .article-cat { font-family: var(--font-mono); font-size: 10px; color: var(--amber); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
+        .article-h1 { font-family: var(--font-display); font-size: clamp(26px, 5vw, 48px); color: #fff; line-height: 1.1; font-weight: 900; }
+        .article-h1 em { color: var(--amber); font-style: italic; font-weight: 400; }
+
+        /* Content Container */
+        .article-container { max-width: 680px; margin: 0 auto; padding: 40px 20px 60px; }
+        .lead-text { font-family: var(--font-display); font-size: 19px; line-height: 1.5; font-style: italic; color: var(--text); margin-bottom: 25px; border-bottom: 1px solid var(--border); padding-bottom: 25px; }
+
+        /* Typography Refinement */
+        .dropcap { float: left; font-family: var(--font-display); font-size: 65px; line-height: 45px; padding-top: 5px; padding-right: 12px; color: var(--amber); font-weight: 900; }
+        p { font-size: 16px; margin-bottom: 18px; color: #2e2d29; }
+        h2 { font-family: var(--font-display); font-size: 26px; margin: 45px 0 15px; font-weight: 700; color: var(--text); }
+        sup { color: var(--amber); font-family: var(--font-mono); font-size: 9px; vertical-align: super; }
+
+        /* Caption Style */
+        .img-caption { font-family: var(--font-mono); font-size: 10px; color: var(--text-2); text-transform: uppercase; margin-top: -10px; margin-bottom: 25px; display: block; opacity: 0.8; }
+
+        /* Blocks */
+        .fact-box { background: #fff; border-left: 3px solid var(--amber); padding: 20px; border-radius: 8px; margin: 25px 0; font-size: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+        .fact-label { font-family: var(--font-mono); font-size: 9px; color: var(--amber); text-transform: uppercase; font-weight: 700; margin-bottom: 5px; display: block; }
+        .pull-quote { margin: 40px 0; padding: 30px; background: #1a1916; color: #fff; border-radius: 12px; text-align: center; }
+        .pull-quote p { font-family: var(--font-display); font-size: 20px; font-style: italic; color: #fff; margin-bottom: 5px; }
+        .pull-quote cite { font-family: var(--font-mono); font-size: 10px; color: var(--amber); text-transform: uppercase; font-style: normal; }
+
+        .divider { text-align: center; margin: 30px 0; color: var(--amber); opacity: 0.4; font-size: 18px; }
+
+        /* Sources Box */
+        .sources-section { margin-top: 50px; padding: 25px; background: #fff; border: 1px solid var(--border); border-radius: 12px; }
+        .sources-title { font-family: var(--font-mono); font-size: 10px; color: var(--amber); text-transform: uppercase; margin-bottom: 15px; font-weight: 700; }
+        .sources-list { list-style: none; font-family: var(--font-mono); font-size: 11px; color: var(--text-2); line-height: 1.5; }
+        .sources-list li { margin-bottom: 8px; padding-left: 15px; position: relative; }
+        .sources-list li::before { content: '—'; position: absolute; left: 0; color: var(--amber); }
+
+        .story-nav { display: flex; justify-content: space-between; margin-top: 50px; border-top: 1px solid var(--text); padding-top: 25px; }
+        .nav-link { text-decoration: none; color: var(--text); font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; border: 1px solid var(--text); padding: 6px 15px; transition: 0.3s; }
+        .nav-link:hover { background: var(--text); color: #fff; }
+
+        footer { background: #000; padding: 40px; text-align: center; color: #555; font-family: var(--font-mono); font-size: 9px; }
+    </style>
+</head>
+<body>
+
+    <div id="progress-container"><div id="progress-bar"></div></div>
+
+    <nav>
+        <div class="nav-left"><a href="grain.html" class="back-btn">← Grain</a></div>
+        <div style="font-family: var(--font-display); font-weight: 900; font-size: 14px;">Terroir<span>.</span>Tales</div>
+        <button class="lang-btn" onclick="toggleLanguage()" id="langToggle">TR</button>
+    </nav>
+
+    <div class="article-hero">
+        <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=1600&q=80" alt="Ancient Pottery">
+        <div class="article-hero-overlay">
+            <span class="article-cat" id="artCat">Artifact 03 — Innovation</span>
+            <h1 class="article-h1" id="artTitle">Pot.<br><em>The Invention That Created Cuisine.</em></h1>
+        </div>
+    </div>
+
+    <div class="article-container">
+        <span class="img-caption" id="capHero">Fig 3. Neolithic pottery fragments from the Konya Plain, Turkey.</span>
+        <p class="lead-text" id="artLead"></p>
+        <div id="artContent"></div>
+
+        <div class="sources-section">
+            <div class="sources-title" id="srcTitle">References & Further Reading</div>
+            <ul class="sources-list" id="srcList"></ul>
+        </div>
+
+        <div class="story-nav">
+            <a href="grain.html" class="nav-link" id="navBack">← Previous</a>
+            <a href="salt.html" class="nav-link" id="navNext">Next Story →</a>
+        </div>
+    </div>
+
+    <footer>
+        <div style="font-family: var(--font-display); font-size: 16px; color: #fff; margin-bottom: 8px;">Terroir<span>.</span>Tales</div>
+        <div>© 2026 ALL RIGHTS RESERVED</div>
+    </footer>
+
+    <script>
+        let currentLang = 'EN';
+        const data = {
+            EN: {
+                capHero: "Fig 3. Neolithic pottery fragments from the Konya Plain, Turkey.",
+                cat: "Artifact 03 — Innovation",
+                title: "Pot.<br><em>The Invention That Created Cuisine.</em>",
+                lead: "Before the recipe, there was the vessel. Fire gave us heat. But heat alone doesn't make cuisine. What made cuisine was the moment someone contained that heat inside a vessel of clay.",
+                body: `
+                    <p><span class="dropcap">B</span>efore the recipe, there was the vessel. Fire gave us heat. But heat alone doesn't make cuisine. What made cuisine was the moment someone contained that heat — shaped it, directed it, combined it with water and grain and fat — inside a vessel of clay. The pot didn't just change cooking. It invented it.</p>
+                    <p>The entire cultural evolution of the human species — from the first flaked stone to the first fired clay pot — unfolded over roughly 10,000 to 12,000 years. On the scale of geological time, that's not even a blink. And yet food was the thread running through all of it.<sup>1</sup></p>
+                    <div class="divider">🪨</div>
+                    <h2>The Paleolithic Kitchen: Hunting & Sharing</h2>
+                    <p>Before tools, our ancestors followed their instincts. Early humans tracked herds and made food decisions like all mammals: through trial, error, and watching what killed the creature next to them. If your neighbor ate a berry and died, you didn't eat that berry.<sup>2</sup></p>
+                    <p>Then came the stone. The most important culinary invention of the Paleolithic era wasn't fire — it was the flaked edge. When early humans discovered that striking stone against stone could produce a blade, they gained access to prey like the mammoth, impossible to eat without butchery tools.</p>
+                    <div class="fact-box">
+                        <span class="fact-label">Why the hunt changed everything</span>
+                        <p style="font-size: 15px;">The size of the prey determined the size of the social group. A rabbit feeds one person; a mammoth feeds a village. Sharing meat around a fire created community and forced humans to negotiate, cooperate, and develop social norms.<sup>3</sup></p>
+                    </div>
+                    <p>Why do you crave sugar today? Because 30,000 years ago, a ripe piece of fruit was rare and high in energy. That instinct is still written into your genes. The craving isn't a weakness; it's a two-million-year-old survival mechanism running on modern hardware.<sup>4</sup></p>
+                    <div class="divider">🪨</div>
+                    <h2>The Mesolithic Pivot</h2>
+                    <p>Around 10,000 BCE, the ice age ended. The mammoths began to disappear, replaced by smaller, faster animals like deer and wild boar. To catch them, humans created microliths — tiny, razor-sharp flint blades fitted to wooden handles. These were precision technology, the product of accumulated knowledge.<sup>5</sup></p>
+                    <div class="divider">🌾</div>
+                    <h2>The Neolithic Revolution</h2>
+                    <p>In the Fertile Crescent, humans stopped moving and started planting. While often seen as a triumph, early farmers were actually less healthy than hunter-gatherers — they were shorter and suffered more disease. Agriculture wasn't a choice; it was a solution to the crisis of growing populations.<sup>6</sup></p>
+                    <div class="fact-box">
+                        <span class="fact-label">Did ants invent farming first?</span>
+                        <p style="font-size: 15px;">Naturalist Dr. Gideon Lincecum claimed the first farmers were ants. Certain species collect seeds, fertilize soil with waste, and harvest the plants. Humans may have worked out the basic logic of agriculture simply by watching them.<sup>7</sup></p>
+                    </div>
+                    <div class="pull-quote">
+                        <p>"The adoption of agriculture, supposedly our most decisive step toward a better life, was in many ways a catastrophe from which we have never recovered."</p>
+                        <cite>— Jared Diamond, 1987</cite>
+                    </div>
+                    <div class="divider">🏺</div>
+                    <h2>The Pot: The Birth of the Recipe</h2>
+                    <p>Nobody knows exactly how clay pottery was invented. Perhaps someone lined a woven basket with clay to waterproof it and it hardened near a fire. What matters is what it made possible: combining ingredients like grain, water, meat, and fat under sustained heat. The pot invented the recipe.<sup>9</sup></p>
+                    <div class="fact-box">
+                        <span class="fact-label">Archaeology at Çatalhöyük</span>
+                        <p style="font-size: 15px;">Excavations in Turkey (c. 7,500 BCE) revealed organized kitchens and pottery containing milk residues — evidence of early dairy like yogurt or cheese. Female skeletons showed greater smoke exposure, suggesting women were the world's first professional cooks.</p>
+                    </div>
+                    <p>The <i>güveç</i> — the slow-cooked clay pot stew still central to Anatolian and Balkan cooking — is a direct descendant of those Neolithic vessels. The technique has not changed in nine thousand years.</p>
+                    <div class="divider">🏺</div>
+                    <h2>Food, Power, and Inequality</h2>
+                    <p>With agriculture came storage: granaries and sealed clay vessels. For the first time, one group could control another's food supply. The granary became the first instrument of political power. The earliest writing systems were not poetry; they were grain tallies. Civilization, in its first written form, was a receipt for food.<sup>10</sup></p>
+                    <div class="divider">🐗</div>
+                    <h2>A Feast at Stonehenge</h2>
+                    <p>Archaeologists at Stonehenge found a diet heavy in protein, specifically pork. Chemical analysis shows pigs were fed honey before slaughter — fattened for the feast. They also worked out that fermented dairy like cheese and butter was digestible, even though they were likely lactose intolerant.<sup>11</sup></p>
+                    <div class="pull-quote">
+                        <p>"The pork taboo may have begun as economic pragmatism: pigs don't migrate well and compete with humans for food. Over centuries, this hardened into sacred prohibition."</p>
+                        <cite>— Marvin Harris, 1985</cite>
+                    </div>
+                    <p>Food was never just food. It was always also a statement about who you were, who you were with, and what you believed. We built our tools, our cities, and our gods around food. And then we called it civilization.</p>
+                `,
+                sources: [
+                    "<sup>1</sup> Steve Mithen, After the Ice: A Global Human History (2004).",
+                    "<sup>2</sup> Tim Spector, The Diet Myth (2015).",
+                    "<sup>3</sup> Naomi Sykes, Beastly Questions: Animal Answers to Archaeological Issues (2014).",
+                    "<sup>4</sup> Daniel Lieberman, The Story of the Human Body (2013).",
+                    "<sup>5</sup> Clive Gamble, Origins and Revolutions: Human Identity (2007).",
+                    "<sup>6</sup> Tom Standage, An Edible History of Humanity (2009).",
+                    "<sup>7</sup> Gideon Lincecum, letter to Charles Darwin, 1861.",
+                    "<sup>8</sup> Michael Pollan, The Botany of Desire (2001).",
+                    "<sup>9</sup> Ahmet Uhri, Gastroarkeoloji (2015).",
+                    "<sup>10</sup> Andrew Sherratt, \"Alcohol and Its Alternatives\" (1995).",
+                    "<sup>11</sup> Mike Parker Pearson et al., \"Who Was Buried at Stonehenge?\" (2009).",
+                    "<sup>12</sup> Marvin Harris, Good to Eat: Riddles of Food and Culture (1985)."
+                ],
+                srcTitle: "References & Further Reading",
+                navBack: "← Grain",
+                navNext: "Next: Salt →"
+            },
+            TR: {
+                capHero: "Şekil 3. Konya Ovası'ndan Neolitik seramik parçaları, Türkiye.",
+                cat: "Buluntu 03 — İnovasyon",
+                title: "Kap.<br><em>Mutfağı Yaratan İcat.</em>",
+                lead: "Tariften önce kap vardı. Ateş bize ısıyı verdi, ancak ısı tek başına mutfağı oluşturmazdı. Mutfağı yaratan şey, birinin o ısıyı kilden bir kabın içine hapsettiği andı.",
+                body: `
+                    <p><span class="dropcap">T</span>ariften önce kap vardı. Ateş bize ısıyı verdi, ancak ısı tek başına mutfağı oluşturmazdı. Mutfağı yaratan şey, birinin o ısıyı kilden bir kabın içine hapsettiği — onu şekillendirdiği, su, tahıl ve yağla birleştirdiği andı. Kap sadece pişirme şeklimizi değiştirmedi; mutfağı bizzat icat etti.</p>
+                    <p>İnsan türünün ilk yontma taştan ilk pişmiş toprak kaba kadar süren kültürel evrimi yaklaşık 10.000 ila 12.000 yıl sürdü. Jeolojik zaman ölçeğinde bu bir göz kırpması bile değildir. Ve yine de yemek, tüm bu sürecin içinden geçen ana hattı oluşturuyordu.<sup>1</sup></p>
+                    <div class="divider">🪨</div>
+                    <h2>Paleolitik Mutfak: Avlanma ve Paylaşma</h2>
+                    <p>Aletlerden önce atalarımız içgüdülerini izliyordu. İlk insanlar sürüleri takip ediyor ve yemek kararlarını tüm memeliler gibi deneme-yanılma yoluyla ve yanındaki canlıyı neyin öldürdüğünü izleyerek veriyordu. Komşunuz bir meyve yiyip ölürse, siz o meyveyi yemezdiniz.<sup>2</sup></p>
+                    <p>Sonra taş geldi. Paleolitik dönemin en önemli mutfak icadı ateş değil, yontulmuş keskin kenardı. İnsanlar bir taşı diğerine vurarak bıçak yapabileceklerini keşfettiklerinde, daha önce parçalayamadıkları mamut gibi avlara erişim kazandılar.</p>
+                    <div class="fact-box">
+                        <span class="fact-label">Avlanmak neden her şeyi değiştirdi?</span>
+                        <p style="font-size: 15px;">Avın boyutu sosyal grubun boyutunu belirledi. Bir tavşan bir kişiyi doyurur; bir mamut ise bir köyü. Ateş etrafında et paylaşmak topluluğu yarattı ve insanları müzakere etmeye, iş birliği yapmaya ve sosyal normlar geliştirmeye zorladı.<sup>3</sup></p>
+                    </div>
+                    <p>Bugün neden şeker aşeriyorsunuz? Çünkü 30.000 yıl önce tatlı bir meyve nadirdi ve yüksek enerji demekti. Bu içgüdü hala genlerinizde yazılı. Aşermek bir zayıflık değil; modern donanım üzerinde çalışan iki milyon yıllık bir hayatta kalma mekanizmasıdır.<sup>4</sup></p>
+                    <div class="divider">🪨</div>
+                    <h2>Mezolitik Dönüş</h2>
+                    <p>M.Ö. 10.000 civarında buzul çağı sona erdi. Mamutlar yok olmaya başladı, yerlerini geyik ve yaban domuzu gibi daha küçük ve hızlı hayvanlar aldı. Onları yakalamak için insanlar mikrolitler — ahşap saplara takılan küçük, jilet keskinliğinde çakmaktaşı bıçaklar — yarattılar. Bunlar birikmiş bilginin ürünü olan hassas teknolojiydi.<sup>5</sup></p>
+                    <div class="divider">🌾</div>
+                    <h2>Neolitik Devrim</h2>
+                    <p>Bereketli Hilal'de insanlar göç etmeyi bırakıp ekmeye başladılar. Bu genellikle bir zafer olarak görülse de, ilk çiftçiler aslında avcı-toplayıcılardan daha sağlıksızdı — boyları daha kısaydı ve daha fazla diş hastalığı çekiyorlardı. Tarım bir seçim değil; artan nüfus krizine karşı bulunan kusurlu bir çözümdü.<sup>6</sup></p>
+                    <div class="fact-box">
+                        <span class="fact-label">Çiftçiliği ilk karıncalar mı icat etti?</span>
+                        <p style="font-size: 15px;">Doğa bilimci Dr. Gideon Lincecum ilk çiftçilerin karıncalar olduğunu iddia etti. Bazı karınca türleri tohum toplar, toprağı atıklarla gübreler ve bitkileri hasat eder. İnsanlar tarımın temel mantığını sadece onları izleyerek çözmüş olabilirler.<sup>7</sup></p>
+                    </div>
+                    <div class="pull-quote">
+                        <p>"Tarımın benimsenmesi, daha iyi bir hayata doğru atılmış en kararlı adımımız olduğu varsayılsa da, pek çok açıdan asla tam olarak kurtulamadığımız bir felaketti."</p>
+                        <cite>— Jared Diamond, 1987</cite>
+                    </div>
+                    <div class="divider">🏺</div>
+                    <h2>Kap: Tarifin Doğuşu</h2>
+                    <p>Toprak kabın tam olarak nasıl icat edildiği bilinmiyor. Belki biri bir sepeti su sızdırmaz hale getirmek için kille kapladı ve bu sepet ateşin yanında sertleşti. Önemli olan neyi mümkün kıldığıdır: tahıl, su, et ve yağı sürekli ısı altında birleştirmek. Kap, tarifi icat etti.<sup>9</sup></p>
+                    <div class="fact-box">
+                        <span class="fact-label">Çatalhöyük'te Arkeoloji</span>
+                        <p style="font-size: 15px;">Türkiye'deki kazılar (M.Ö. 7.500) organize mutfakları ve süt kalıntısı içeren çömlekleri — yoğurt veya peynir gibi erken süt işleme kanıtlarını — ortaya çıkardı. Kadın iskeletleri daha fazla duman maruziyeti gösterdi, bu da dünyanın ilk profesyonel aşçılarının kadınlar olduğunu düşündürüyor.</p>
+                    </div>
+                    <p>Anadolu ve Balkan mutfağının hala merkezinde olan <i>güveç</i>, bu Neolitik kapların doğrudan soyundan gelir. Malzemeler değişmiş olabilir ama teknik dokuz bin yıldır aynıdır.</p>
+                    <div class="divider">🏺</div>
+                    <h2>Yemek, Güç ve Eşitsizlik</h2>
+                    <p>Tarım beraberinde depolamayı getirdi: ambarlar ve mühürlü kil kaplar. İlk kez bir grup, bir başkasının gıda kaynağını kontrol edebildi. Ambar, siyasi gücün ilk aracı oldu. En eski yazı sistemleri şiir değil, tahıl çeteleleriydi. Medeniyet, en erken yazılı formunda, yemek için kesilmiş bir makbuzdu.<sup>10</sup></p>
+                    <div class="divider">🐗</div>
+                    <h2>Stonehenge'de Bir Ziyafet</h2>
+                    <p>Stonehenge arkeologları, protein ağırlıklı, özellikle domuz eti içeren bir beslenme düzeni buldular. Analizler, domuzların kesilmeden önce balla beslendiğini — ziyafet için semirtildiğini — gösteriyor. Ayrıca muhtemelen laktoz intoleransı olmalarına rağmen peynir ve tereyağı gibi fermente sütün sindirilebilir olduğunu çözmüşlerdi.<sup>11</sup></p>
+                    <div class="pull-quote">
+                        <p>"Domuz eti tabusu ekonomik bir pragmatizm olarak başlamış olabilir: domuzlar göç etmez ve yemek için insanlarla rekabet eder. Yüzyıllar içinde bu, kutsal bir yasağa dönüştü."</p>
+                        <cite>— Marvin Harris, 1985</cite>
+                    </div>
+                    <p>Yemek asla sadece yemek değildi. Her zaman kim olduğunuzun, kiminle olduğunuzun ve neye inandığınızın bir ifadesiydi. Aletlerimizi, şehirlerimizi ve tanrılarımızı yemek etrafında inşa ettik. Ve sonra buna medeniyet dedik.</p>
+                `,
+                sources: [
+                    "<sup>1</sup> Steve Mithen, After the Ice: A Global Human History (2004).",
+                    "<sup>2</sup> Tim Spector, The Diet Myth (2015).",
+                    "<sup>3</sup> Naomi Sykes, Beastly Questions (2014).",
+                    "<sup>4</sup> Daniel Lieberman, The Story of the Human Body (2013).",
+                    "<sup>5</sup> Clive Gamble, Origins and Revolutions (2007).",
+                    "<sup>6</sup> Tom Standage, An Edible History of Humanity (2009).",
+                    "<sup>7</sup> Gideon Lincecum, Darwin'e mektup, 1861.",
+                    "<sup>8</sup> Michael Pollan, The Botany of Desire (2001).",
+                    "<sup>9</sup> Ahmet Uhri, Gastroarkeoloji (2015).",
+                    "<sup>10</sup> Andrew Sherratt, \"Alcohol and Its Alternatives\" (1995).",
+                    "<sup>11</sup> Mike Parker Pearson et al., \"Who Was Buried at Stonehenge?\" (2009).",
+                    "<sup>12</sup> Marvin Harris, Good to Eat (1985)."
+                ],
+                srcTitle: "Kaynakça & Okuma Listesi",
+                navBack: "← Tahıl",
+                navNext: "Sıradaki: Tuz →"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'EN' ? 'TR' : 'EN';
+            document.getElementById('langToggle').textContent = currentLang === 'EN' ? 'TR' : 'EN';
+            updatePage();
+        }
+
+        function updatePage() {
+            const l = data[currentLang];
+            document.getElementById('capHero').textContent = l.capHero;
+            document.getElementById('artCat').textContent = l.cat;
+            document.getElementById('artTitle').innerHTML = l.title;
+            document.getElementById('artLead').textContent = l.lead;
+            document.getElementById('artContent').innerHTML = l.body;
+            document.getElementById('srcTitle').textContent = l.srcTitle;
+            document.getElementById('navBack').textContent = l.navBack;
+            document.getElementById('navNext').textContent = l.navNext;
+            const list = document.getElementById('srcList');
+            list.innerHTML = l.sources.map(s => `<li>${s}</li>`).join('');
+        }
+
+        // Scroll Progress Bar Logic
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+        };
+
+        updatePage();
+    </script>
+</body>
+</html>
